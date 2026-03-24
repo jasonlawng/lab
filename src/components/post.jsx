@@ -1,37 +1,60 @@
-export const Post = () => {
+import { useState } from "react";
 
-return (
 
-<div class= "top">
+export const Post = ({ username, caption, image }) => {
 
-    <p>CarEnthusiast</p>
+    const [likes, setLikes] = useState(0);
+    const [isLiked, setIsLiked] = useState(false);
+    // let isLiked = false;
 
-    <div class= "post">
- 
-        <img src="https://ig-model.online/cdn/shop/products/photo1L_6_800x.jpg?v=1641789715" alt="" />
+    const likedOrDislike = () => {
+
+        if (isLiked === false) {
+            setLikes(prevCount => prevCount + 1);
+        }
+        else {
+            setLikes(prevCount => prevCount - 1);
+
+        }
+
+        setIsLiked(isLiked => !isLiked)
+    }
+
+    return (
+
+    <div class= "top">
+
+        <p>{username}</p>
+
+        <div className= "post">
     
+            <img src={image} width="400px" height="200px" alt=""/>
+        
+        </div>
+
+        <div className= "words">
+
+            <p>{caption}</p>
+
+        </div>
+
+        <div style= {{backgroundColor: "white"}}className= "interactons">
+
+            <button onClick={likedOrDislike}>likes: {likes} </button>
+            <button>comment</button>
+            <button>share</button>
+
+        </div>
+
     </div>
-
-    <div class= "caption">
-
-        <p>Look at my sick new car!</p>
-
-    </div>
-
-    <div style= {{backgroundColor: "white"}}class= "interactons">
-
-        <button>like</button>
-        <button>comment</button>
-        <button>share</button>
-
-    </div>
-
-</div>
-
 
 );
 
-} 
+}
+
+
+
+
 
 
 
